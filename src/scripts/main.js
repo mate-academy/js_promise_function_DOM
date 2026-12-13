@@ -3,9 +3,11 @@
 function waitFor(element, eventName) {
   // write your code here
   return new Promise((resolve, reject) => {
-    resolve(
-      `It was ${eventName} on the element: ${element.nodeName}, id: ${element.id}.`,
-    );
+    element.addEventListener(eventName, () => {
+      const message = `It was ${eventName} on the element: ${element.nodeName}, id: ${element.id}.`;
+
+      resolve(message);
+    });
   });
 }
 
